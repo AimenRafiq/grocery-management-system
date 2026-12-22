@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand: #176b52;
+  --brand-hover: #11543f;
+  --accent: #f2b544;
+  --app: #f7f8f5;
+  --surface: #ffffff;
+  --foreground: #202923;
+  --muted: #66736b;
+  --border: #dce4de;
+  --success: #23865b;
+  --warning: #b7791f;
+  --error: #c2413b;
 }
 
 @theme inline {
-  --color-background: var(--background);
+  --color-brand: var(--brand);
+  --color-app: var(--app);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * { border-color: var(--border); }
+  html { background: var(--app); }
+  body {
+    background: var(--app);
+    color: var(--foreground);
+    font-family: "Noto Sans Arabic", "Segoe UI", Arial, sans-serif;
+  }
+  button, a { touch-action: manipulation; }
+  :focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--brand) 35%, transparent);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .surface {
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--surface);
+  }
+  .button-primary, .button-secondary {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.625rem;
+    padding: 0.625rem 1rem;
+    font-weight: 700;
+  }
+  .button-primary { background: var(--brand); color: white; }
+  .button-primary:hover { background: var(--brand-hover); }
+  .button-secondary { border: 1px solid var(--border); background: var(--surface); }
+  .nav-item, .nav-item-active {
+    display: block;
+    min-height: 44px;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+  }
+  .nav-item:hover { background: var(--app); }
+  .nav-item-active { background: #e7f1ec; color: var(--brand); font-weight: 700; }
 }

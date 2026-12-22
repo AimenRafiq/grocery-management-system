@@ -1,0 +1,9 @@
+{
+  "name": "Grocery POS",
+  "short_name": "Grocery POS",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F8F5",
+  "theme_color": "#176B52",
+  "icons": []
+}

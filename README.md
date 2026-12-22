@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pakistan Grocery and Supermarket Management System
 
-## Getting Started
+This project is being built phase-by-phase from
+`antigravity_grocery_system_blueprint.md` (the source blueprint).
 
-First, run the development server:
+## Phase 0
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+The current foundation is a Next.js App Router, TypeScript and Tailwind CSS
+application with a responsive shell, reusable color tokens, loading/error
+states, environment validation and Supabase browser/server helpers.
+
+No business workflow or authentication is implemented in this phase.
+
+## Requirements
+
+- Node.js 20 or newer
+- npm
+- Optional: Supabase project credentials for later phases
+
+## Local setup
+
+1. Copy the environment template:
+
+   ```powers
+   Copy-Item .env.example .env.local
+   ```
+
+2. Add Supabase project values to `.env.local` when available.
+   Set `NEXT_PUBLIC_SITE_URL` to the local or deployed application URL.
+3. Install and run:
+
+   ```powers
+   npm install
+   npm run dev
+   ```
+
+4. Open `http://localhost:3000`.
+
+The status page is available at `http://localhost:3000/health`.
+
+## Available checks
+
+```powers
+npm run lint
+npm run typecheck
+npm run build
+npm test
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Demo and operations
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Demo setup: `docs/demo.md`
+- Backup and restore: `docs/restore-runbook.md`
+- Go-live gates: `docs/go-live-checklist.md`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment rules
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `.env.local` is ignored by Git.
+- `.env.example` contains variable names only.
+- Public `NEXT_PUBLIC_*` values are browser-safe.
+- Never place a Supabase service-role key in browser code or this repository.
+- Supabase credentials are only required when a feature invokes Supabase.
